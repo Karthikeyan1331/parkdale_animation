@@ -1,0 +1,90 @@
+
+.LoginbackgroundColor {
+  height: 100vh;
+  width: 100vw;
+  padding: 0px !important;
+  /* background-image: linear-gradient(to right, rgb(255, 0, 0), rgb(255, 0, 0)) !important; */
+}
+.login-background-light {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Dark mode background */
+.login-background-dark {
+  background-color: #333333;
+  color: #ffffff;
+}
+.login-background {
+  width: 430px;
+  height: 520px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+}
+.login-background .login-shape {
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  border-radius: 50%;
+}
+.login-shape:first-child {
+  background: linear-gradient(#000000, #535353);
+  left: -80px;
+  top: -80px;
+}
+.error-message{
+    color: #ff2a00 !important;
+}
+.login-shape {
+  background: linear-gradient(to right, #ff0000, #fa5246);
+  right: -80px;
+  bottom: -80px;
+}
+.login-form {
+  height: auto;
+  width: 400px;
+  background-color: rgba(255, 255, 255, 0.849);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  border-radius: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+  padding: 50px 35px;
+}
+.login-form * {
+  font-family: 'Poppins', sans-serif;
+  color: #141414;
+  letter-spacing: 0.5px;
+  outline: none;
+  border: none;
+}
+.login-form h3 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 42px;
+  text-align: center;
+}
+.login-label {
+  display: block;
+  margin-top: 30px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.login-input {
+  display: block;
+  height: 50px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.07);
+  border-radius: 3px;
+  padding: 0 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 300;
+}
+::placeholder {
+  color: #000000;
+}

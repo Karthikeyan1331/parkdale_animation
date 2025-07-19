@@ -1,0 +1,21 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+
+# testing
+*coverage
+
+# production
+*build
+*dist
+*public
+*venv
+
+# ignore env/rar/spec files anywhere
+**/*env
+**/*rar
+**/*spec
+
+# python cache
+__pycache__

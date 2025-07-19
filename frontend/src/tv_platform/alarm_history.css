@@ -1,0 +1,95 @@
+.alarm_history_body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #4a4de8, #4a4de8);
+    margin: 0;
+    padding: 1vw;
+    color: #333;
+}
+
+.alarm_history_logobar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1vw;
+    margin-top: 1vw;
+    height: 4vw;
+}
+
+.alarm_history_logo {
+    width: 15vw;
+    height: auto;
+}
+
+.alarm_history_date {
+    font-size: 2vw;
+    font-weight: 600;
+    color: #333;
+}
+
+.alarm_history_title {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 2.3vw;
+    letter-spacing: 0.1vw;
+    font-weight: bold;
+    color: red;
+}
+
+.alarm_history_table {
+    border-radius: 2vw !important;
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1vw;
+    background-color: #ffffff;
+    border: .3vw solid #000000;
+}
+
+.alarm_history_table_th, .alarm_history_table_td {
+    padding: .5vw;
+    border: .3vw solid #000000;
+    text-align: center;
+    font-size: 1.3vw;
+    font-weight: bold;
+    color: #333;
+}
+
+.alarm_history_table_th {
+    background: linear-gradient(to right, #4a4de8, #4a4de8);
+    text-transform: uppercase;
+    color: #ffffff;
+    font-size: 1.8vw;
+    text-shadow: 1px 1px #7a7979;
+}
+
+.alarm_history_table_row:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.alarm_history_container {
+    background: #ffffff;
+    padding: 1vw;
+    margin-bottom: 2vw;
+    position: relative;
+}
+
+.alarm_history_button {
+    background-color: #007bff;
+    color: white;
+    padding: 0.8vw 1.5vw;
+    border: none;
+    border-radius: 0.5vw;
+    cursor: pointer;
+    font-size: 1.2vw;
+}
+
+.alarm_history_button:hover {
+    background-color: #0056b3;
+}
+
+.alarm_history_no_data {
+    text-align: center;
+    font-size: 1.5vw;
+    font-weight: bold;
+    color: #ff0000;
+    padding: 2vw;
+}

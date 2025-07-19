@@ -1,0 +1,63 @@
+@keyframes shiningOrange {
+    0% {
+        opacity: 1;
+        box-shadow: 0 0 5px 5px rgba(255, 165, 0, 0.3); /* Initial subtle glow */
+    }
+    50% {
+        opacity: 0.8;
+        box-shadow: 0 0 10px 10px rgba(255, 165, 0, 1); /* Bright glow at mid-animation */
+    }
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 5px 5px rgba(255, 165, 0, 0.3); /* Return to subtle glow */
+    }
+}
+
+@keyframes shiningRed {
+    0% {
+        opacity: 1;
+        box-shadow: 0 0 5px 5px rgba(255, 0, 0, 0.3); /* Initial subtle glow */
+    }
+    50% {
+        opacity: 0.8;
+        box-shadow: 0 0 15px 15px rgba(255, 0, 0, 1); /* Bright glow at mid-animation */
+    }
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 5px 5px rgba(255, 0, 0, 0.3); /* Return to subtle glow */
+    }
+}
+
+.circle-status {
+    display: flex;           /* Use flex to center the item */
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.redColorStatus {
+    background-color: red;
+    animation: shiningRed 1s infinite; /* Apply shining animation */
+}
+
+.greenColorStatus {
+    background-color: green;
+}
+
+.orangeColorStatus {
+    background-color: orange;
+    animation: shiningOrange 1s infinite; /* Apply shining animation */
+}
+
+.fade {
+    animation: fadeIn .5s ease-in-out infinite;
+  }
+  
+  @keyframes fadeIn {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }

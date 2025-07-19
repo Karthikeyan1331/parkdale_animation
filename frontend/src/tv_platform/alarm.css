@@ -1,0 +1,161 @@
+.alarm_report_container {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #e74c3c, #c0392b);
+    height: 100vh;
+    background-repeat: repeat;
+    background-size: 30vw 30vw;
+    margin: 0;
+    padding: 1vw;
+    color: #333;
+}
+
+.alarm_report_logobar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1vw;
+    margin-top: 1vw;
+    height: 4vw;
+}
+
+.alarm_report_logo {
+    width: 15vw;
+    height: auto;
+}
+
+.alarm_report_date {
+    font-size: 3vw;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.alarm_report_heading {
+    text-align: center;
+    margin-top: 1vw;
+    margin-bottom: 2vw;
+    text-transform: uppercase;
+    font-size: 4vw;
+    letter-spacing: 0.1vw;
+    color: red;
+    position: relative;
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.2), 
+        2px 2px 5px rgba(0, 0, 0, 0.2),
+        3px 3px 8px rgba(0, 0, 0, 0.2);
+    padding: 1vw 2vw;
+}
+
+.alarm_report_table_wrapper {
+    background: #fffffff6;
+    border-radius: 2vw !important;
+    padding: .1vw 2vw;
+    margin-bottom: 2vw;
+    position: relative;
+    border-radius: 1vw;
+    box-shadow: 0vw 0vw 1vw .5vw rgba(255, 255, 255, 0.171);
+}
+
+.alarm_report_table {
+    border-radius: 2vw !important;
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2vw;
+    background-color: #ffffff;
+    border: .3vw solid #000000;
+}
+
+.alarm_report_table_head {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    text-transform: uppercase;
+    color: #ffffff;
+    font-size: 1.6vw;
+    text-shadow: 1px 1px #000000;
+    padding: .5vw;
+    border: .3vw solid #000000;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alarm_report_table_header {
+    display: flex;
+    justify-content: space-between; /* Centers content horizontally */
+    align-items: center; /* Centers content vertically */
+    gap: 1vw; /* Adds spacing between items */
+    text-transform: uppercase;
+    margin: 0px !important;
+    padding: 1.5vw 1.2vw;
+    font-size: 3vw;
+    color: #000000;
+}
+.alarm_report_table_header .logo {
+    width: 10vw; /* Adjust logo size */
+    height: auto;
+}
+
+.alarm_report_table_header h1 {
+    color: #c0392b;
+    font-weight: bold;
+    margin: 0;
+    font-size: 2.3vw;
+}
+
+.alarm_report_table_header .date {
+    font-size: 2vw;
+    font-weight: bold;
+    color: #000000;
+}
+
+
+.alarm_report_table_row:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.alarm_report_table_cell {
+    padding: 0.5vw;
+    border: .3vw solid #000000;
+    text-align: center;
+    font-size: 1.6vw;
+    font-weight: bold;
+    color: #333;
+}
+
+.alarm_report_no_data {
+    text-align: center;
+    padding: 2vw;
+    font-size: 1.8vw;
+    font-weight: bold;
+    color: #333;
+}
+
+.alarm_report_button {
+    background-color: #007bff;
+    color: white;
+    padding: 0.5vw 1vw;
+    font-size: 1.2vw;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.alarm_report_button:hover {
+    background-color: #0056b3;
+}
+
+.alarm_report_table_header:nth-child(1) {
+    
+    width: 3vw;
+}
+
+.alarm_report_table_header:nth-child(2) {
+    width: 20vw;
+}
+
+.alarm_blink {
+    animation: blink-animation 1s steps(5, start) infinite;
+    -webkit-animation: blink-animation 1s steps(5, start) infinite;
+}
+@keyframes blink-animation {
+    to {
+        visibility: hidden;
+    }
+}

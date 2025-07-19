@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background: linear-gradient(to bottom, #ffffff, #cfcfcf);
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+.tcarAnimation1 {
+  animation: moveCar1 2s infinite alternate ease-in-out;
+}
+
+@keyframes moveCar1 {
+  0% {
+    transform: translate(1vw, -13.5vw);
+  }
+  10% {
+    transform: translate(1vw, -13.5vw);
+  }
+  
+  80% {
+    transform: translate(66.2vw, -13.5vw);
+  }
+  100% {
+    transform: translate(66.2vw, -13.5vw);
+  }
+}
+
+.turntableAnimation{
+  animation: turntable 8s infinite alternate ease-in-out;
+}
+
+@keyframes turntable {
+  0%{
+    transform: translate(.5vw, -8.3vw) rotate(90deg);
+  }
+  20%{
+    transform: translate(.5vw, -8.3vw) rotate(90deg);
+  }
+  80%{
+    transform: translate(.5vw, -8.3vw) rotate(90deg);
+  }
+  100%{
+    transform: translate(.5vw, -8.3vw) rotate(90deg);
+  }
+}
+
+.turntableAnimation1{
+  animation: turntable1 8s infinite alternate ease-in-out;
+}
+
+@keyframes turntable1 {
+  0%{
+    transform: translate(.5vw, -7vw) rotate(90deg);
+  }
+  20%{
+    transform: translate(.5vw, -7vw) rotate(90deg);
+  }
+  80%{
+    transform: translate(.5vw, -7vw) rotate(90deg);
+  }
+  100%{
+    transform: translate(.5vw, -7vw) rotate(90deg);
+  }
+}
+
+.alarm_table{
+  background-image: linear-gradient(to bottom, #e7453b, #d73d3b, #d73d3b, #d73d3b);
+  background-size: 20vh 20vh;
+  background-repeat: repeat;
+}
+
+.alarm_side{
+  box-shadow: 0px 0px 1px 2vw #25252549;
+}
+.th_alarm_table {
+  background-image: linear-gradient(to right, #ff5f57, #d30000, #d30000);
+  background-repeat: repeat;  /* Prevents tiling */
+  background-size: cover;  /* Ensures it covers the full area */
+  background-position: center;  /* Centers the gradient */
+}
+
+.total-layout-text {
+  font-size: 1vw;
+  color: rgb(36, 36, 36);
+  font-family: "Roboto", sans-serif;
+  font-weight: bold;
+  font-style: normal;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(.1vw);
+  }
+  50% {
+    transform: translateY(-0.1vw);
+  }
+}
+
+.animate-float {
+  animation: float 1s ease-in-out infinite;
+}

@@ -1,0 +1,8 @@
+{
+    "host": "localhost",
+    "port": 3307,
+    "user": "root",
+    "password": "",
+    "database": "parkdale_animation",
+    "CompanyFolder":"C:\\Loader Unloader Report Application\\server\\PUBLIC"
+}
