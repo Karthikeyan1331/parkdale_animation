@@ -11,11 +11,12 @@ node_modules
 *dist
 *public
 *venv
-
+*.log
 # ignore env/rar/spec files anywhere
 **/*env
 **/*rar
 **/*spec
-
+*.zip
+*.exe
 # python cache
 __pycache__

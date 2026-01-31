@@ -81,6 +81,27 @@ const Total_Layout_ycp = ({ stacker1, stacker2, stacker3, rgvInitialized,
                     </div>
                 </div>
             )}
+            {(rgv2?.material_no != 0 && rgv2?.pallet_type == 10) && (
+                <div className='absolute translate-y-[-17.5vw] w-[5vw] translate-x-[-31.9vw] z-[12]'>
+                    <div
+                        className="absolute text-[1vw] text-slate-950"
+                        style={{
+
+                            WebkitTextStroke: '.05vw white',
+                            textStroke: '.01vw white',
+                            fontFamily: '"BBH Sans Hegarty", sans-serif',
+                            fontWeight: 400,
+                            fontStyle: 'normal',
+                            transform: `translate(.5vw, ${tcarLocation1}vw)`,
+                            transition: rgvInitialized ? 'transform 2s' : 'none',
+                        }}
+                    >
+                        <Tooltip title={`PC-${rgv2?.material_no}`}>
+                            PC-{rgv2?.material_no}
+                        </Tooltip>
+                    </div>
+                </div>
+            )}
 
             {rgv4?.alarm_status !== 0 && (
 
@@ -99,15 +120,37 @@ const Total_Layout_ycp = ({ stacker1, stacker2, stacker3, rgvInitialized,
                 </div>
 
             )}
-            {rgv2?.rgv_name == "RGV2" && <div className='absolute translate-y-[-16.2vw] w-[5vw] translate-x-[-31.9vw] z-10'>
-                    <img src='/assert/Screen1/rgv.png'
-                        className='w-[2.5vw] h-full'
-                        style={{
-                            transform: `translate(0vw, ${tcarLocation1}vw) rotate(90deg)`,
-                            transition: rgvInitialized ? 'transform 2s' : 'none',
-                        }} />
+            {(rgv4?.material_no != 0 && rgv4?.pallet_type==10) && (
 
+                <div className='absolute translate-y-[-9.5vw] w-[5vw] translate-x-[-30vw] z-[12]'>
+                    <div
+                        className="absolute text-[1vw] text-slate-950"
+                        style={{
+                            WebkitTextStroke: '.05vw white',
+                            textStroke: '.01vw white',
+                            fontFamily: '"BBH Sans Hegarty", sans-serif',
+                            fontWeight: 400,
+                            fontStyle: 'normal',
+                            transform: `translate(.5vw, ${tcarLocation3}vw)`,
+                            transition: rgvInitialized ? 'transform 2s' : 'none',
+                        }}
+                    >
+                        <Tooltip title={`PC-${rgv4?.material_no}`}>
+                            PC-{rgv4?.material_no}
+                        </Tooltip>
+                    </div>
                 </div>
+
+            )}
+            {rgv2?.rgv_name == "RGV2" && <div className='absolute translate-y-[-16.2vw] w-[5vw] translate-x-[-31.9vw] z-10'>
+                <img src='/assert/Screen1/rgv.png'
+                    className='w-[2.5vw] h-full'
+                    style={{
+                        transform: `translate(0vw, ${tcarLocation1}vw) rotate(90deg)`,
+                        transition: rgvInitialized ? 'transform 2s' : 'none',
+                    }} />
+
+            </div>
             }
             {/* rgv-2 */}
             {!PROCESS_STATUS_MOVING_SOURCE.includes(rgv2?.process_status) && (<>

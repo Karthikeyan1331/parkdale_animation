@@ -41,6 +41,7 @@ TAG_TO_COLUMN_MAPPING = {
     "run_status": "run_status",
     "process_status": "process_status",
     "pallet_type": "pallet_type",
+    "material_no":"material_no"
 }
 
 # Message field mappings for status codes

@@ -9,7 +9,7 @@ const TurnTable = ({ rgvInitialized, exact_position, turnTable, PROCESS_STATUS_M
                     transform: `${exact_position} rotate(${turnTable?.station_no == 1 ? 0 : turnTable?.station_no == 2 ? 90 : 45}deg)`,
                     transition: rgvInitialized ? 'transform 2s' : 'none',
                 }} />
-            {turnTable?.alarm_status == null && (
+            {(turnTable?.alarm_status != null && turnTable?.alarm_status != 0) && (
                 <div
                     className="alarm_blink absolute w-[1.9vw] h-[1.9vw] flex items-center justify-center text-[.9vw] border-2 border-black font-bold z-[20] rounded-full opacity-100 bg-red-500 cursor-pointer"
                     style={{
@@ -23,6 +23,7 @@ const TurnTable = ({ rgvInitialized, exact_position, turnTable, PROCESS_STATUS_M
                 </div>
 
             )}
+
             {!PROCESS_STATUS_MOVING_SOURCE.includes(turnTable?.process_status) && (<>
                 {turnTable?.pallet_type == 10 && <img src='/assert/pallet1.png' className='absolute w-[2.8vw]'
                     style={{
@@ -45,6 +46,25 @@ const TurnTable = ({ rgvInitialized, exact_position, turnTable, PROCESS_STATUS_M
                         transition: rgvInitialized ? 'transform 2s' : 'none',
                     }} />}
             </>)}
+            {(turnTable?.material_no != 0 && turnTable?.pallet_type == 10) && (
+                <div
+                    className="absolute text-[1vw] text-slate-950"
+                    style={{
+                        WebkitTextStroke: '.05vw white',
+                        textStroke: '.01vw white',
+                        fontFamily: '"BBH Sans Hegarty", sans-serif',
+                        fontWeight: 400,
+                        fontStyle: 'normal',
+                        transform: `${exact_position}`,
+                        transition: rgvInitialized ? 'transform 2s' : 'none',
+                    }}
+                >
+                    <Tooltip title={`PC-${turnTable?.material_no}`}>
+                        PC-{turnTable?.material_no}
+                    </Tooltip>
+                </div>
+
+            )}
         </>
     )
 }

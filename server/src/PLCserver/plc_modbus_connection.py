@@ -182,7 +182,7 @@ def ModbusPLCReadData(
             continue
             
         # Validate register addresses (4xxxx for holding registers)
-        valid_registers = [r for r in registers if 40001 <= r <= 49999]
+        valid_registers = [r for r in registers if 40001 <= int(r) <= 49999]
         if len(valid_registers) != len(registers):
             logger.warning(f"Some registers for {ip_address} are out of valid range (40001-49999)")
             

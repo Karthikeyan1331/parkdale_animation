@@ -2,6 +2,20 @@ import React, { useEffect, useState } from 'react'
 import PalletStatus from './PalletStatus'
 import { Tooltip } from '@mui/material'
 const LoopConveyorStation = ({ palletStationData }) => {
+  function getContrastColor(hex) {
+    // Remove '#' if present
+    const color = hex.replace('#', '');
+    const r = parseInt(color.substr(0, 2), 16);
+    const g = parseInt(color.substr(2, 2), 16);
+    const b = parseInt(color.substr(4, 2), 16);
+
+    // Calculate brightness using the YIQ formula
+    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+
+    // Return black for light backgrounds, white for dark ones
+    return brightness > 128 ? '#000000' : '#FFFFFF';
+  }
+
   const [defaultPalletStationData, setDefaultPalletStationData] = useState([
     // Loop 1 stations
     { station_code: "pallet_station_1", ipaddress: '172.27.0.1', x_axis: 24.5, y_axis: -22, pallet_loop: 1, back: -1.5, diagonal: 1.5 },
@@ -212,23 +226,28 @@ const LoopConveyorStation = ({ palletStationData }) => {
               {station.pc_no && (
                 <div
                   style={{
+                    color: 'black',
                     zIndex: 20,
                     fontSize: '1vw',
                     textAlign: 'center',
-                    fontWeight: 'bold',
+                    fontFamily: '"BBH Sans Hegarty", sans-serif',
+                    fontWeight: 400,
+                    fontStyle: 'normal',
                     position: 'absolute',
-                    transform: `translate(${station.x_axis}vw, ${station.y_axis + (
+                    transform: `translate(${isIP131 ?station.x_axis-1 :station.x_axis}vw, ${station.y_axis + (
                       isIP1 ? station.diagonal - 1 :
                         isIP131 ? station.diagonal + 2 :
                           station.diagonal + 1
-                    )
-                      }vw) rotate(90deg)`,
+                    )}vw) rotate(90deg)`,
+                    WebkitTextStroke: '.05vw white',
+                    textStroke: '.01vw white',
                   }}
                 >
                   <Tooltip title={`PC-${station.pc_no}`}>
                     <span style={{ cursor: 'pointer' }}>PC-{station.pc_no}</span>
                   </Tooltip>
                 </div>
+
               )}
             </React.Fragment>
           );

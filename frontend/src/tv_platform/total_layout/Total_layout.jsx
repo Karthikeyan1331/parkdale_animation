@@ -243,7 +243,7 @@ const Total_layout = ({ onAcknowledge }) => {
         // Process each RGV with proper null checks
         if (rgv1) {
             const position = calculateDistance(rgv1, 57, true);
-            
+
             setTcarLocation(position);
         }
 
@@ -300,7 +300,7 @@ const Total_layout = ({ onAcknowledge }) => {
             setRobotLocation3(position);
         }
     }, [robo1, robo2, robo3])
-    
+
     useEffect(() => {
         if (!socketData) return;
         setRGV1(socketData.find(anim => anim.rgv_name === "RGV1"));
@@ -347,6 +347,27 @@ const Total_layout = ({ onAcknowledge }) => {
                         >
                             <Tooltip title={rgv1?.alarm_message}>
                                 {rgv1?.alarm_message && rgv1?.alarm_message[4] === '-' ? rgv1?.alarm_message?.split('-')[0] : rgv1?.alarm_status}
+                            </Tooltip>
+                        </div>
+                    </div>
+                )}
+                {(rgv1?.material_no != 0 && rgv1?.pallet_type == 10) && (
+                    <div className='absolute translate-y-[-11vw] translate-x-[1vw]  w-[60vw] z-[22]'>
+                        <div
+                            className="absolute text-[1vw] text-slate-950"
+                            style={{
+
+                                WebkitTextStroke: '.05vw white',
+                                textStroke: '.01vw white',
+                                fontFamily: '"BBH Sans Hegarty", sans-serif',
+                                fontWeight: 400,
+                                fontStyle: 'normal',
+                                transform: `translate(${Math.max(tcarLocation, .5)}vw, -7.7vw)`,
+                                transition: rgvInitialized ? 'transform 2s' : 'none',
+                            }}
+                        >
+                            <Tooltip title={`PC-${rgv1?.material_no}`}>
+                                PC-{rgv1?.material_no}
                             </Tooltip>
                         </div>
                     </div>
@@ -433,6 +454,27 @@ const Total_layout = ({ onAcknowledge }) => {
                         >
                             <Tooltip title={rgv3?.alarm_message}>
                                 {rgv3?.alarm_message && rgv3?.alarm_message[4] === '-' ? rgv3?.alarm_message?.split('-')[0] : rgv3?.alarm_status}
+                            </Tooltip>
+                        </div>
+                    </div>
+                )}
+                {(rgv3?.material_no != 0 && rgv3?.pallet_type == 10) && (
+
+                    <div className='absolute translate-y-[-2vw] translate-x-[3vw] w-[60vw] z-[22]'>
+                        <div
+                            className="absolute text-[.9vw] text-slate-950"
+                            style={{
+                                WebkitTextStroke: '.05vw white',
+                                textStroke: '.01vw white',
+                                fontFamily: '"BBH Sans Hegarty", sans-serif',
+                                fontWeight: 400,
+                                fontStyle: 'normal',
+                                transform: `translate(${Math.max(tcarLocation2, .5)}vw, -7.8vw)`,
+                                transition: rgvInitialized ? 'transform 2s' : 'none',
+                            }}
+                        >
+                            <Tooltip title={`PC-${rgv3?.material_no}`}>
+                                PC-{rgv3?.material_no}
                             </Tooltip>
                         </div>
                     </div>

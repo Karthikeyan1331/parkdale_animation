@@ -21,7 +21,7 @@ TAG_TO_COLUMN_MAPPING = {
     "source_tag": "source_tag",
     "destination_tag": "destination_tag",
     "pallet_type": "pallet_type",
-    "spare": "spare"
+    "material_no": "material_no"
 }
 
 # Message field mappings for status codes

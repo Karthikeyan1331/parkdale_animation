@@ -140,6 +140,7 @@ def connect_plc_compact_logix_accum() -> Optional[List[Dict[str, Any]]]:
             for tag_code, form_plc_info in plc_tags.items():
                 tag_list_to_send[ipaddress].append(tag_code)
         plc_connection_data = PLCReadData(tag_list_to_send, logger)
+        print(plc_connection_data)
         for ipaddress, plc in plc_data.items():
             for tag_code,form_plc_info in plc.items():
                 try:
@@ -175,12 +176,12 @@ def connect_plc_compact_logix_accum() -> Optional[List[Dict[str, Any]]]:
                         if(plc_info['is_status_option']==1):
                             plc_info["plc_message_tag"] = STATUS_MESSAGE_MAPPING[plc_info['tag_name']]
                             plc_info["plc_message_value"] = "None"
-                            print(plc_info['tag_name'], int(value_data))
+                            # print(plc_info['tag_name'], int(value_data))
                             for status_item in accumulator_status_code:
                                 if (status_item['ipaddress'] == plc_info['ipaddress'] and 
                                     status_item['accumulator_name'] == plc_info['accumulator_name'] and
                                     status_item['tag_name'] == plc_info['tag_name'] and 
-                                    int(status_item['accumulator_status_code']) == int(value_data)):
+                                    str(status_item['accumulator_status_code']) == str(value_data)):
                                     print("super", status_item['tag_name'])
                                     plc_info["plc_message_value"] = status_item['accumulator_status_value']
                                     break

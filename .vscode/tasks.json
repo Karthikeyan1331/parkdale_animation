@@ -1,0 +1,82 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "cmd.exe",
+      "args": ["/c"]
+    }
+  },
+  "tasks": [
+    {
+      "label": "Start Server",
+      "type": "shell",
+      "command": "cd server && call venv\\Scripts\\activate && python parkdale_animation_index.py",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "Start Status Logic",
+      "type": "shell",
+      "command": "cd server && call venv\\Scripts\\activate && python status_logic.py",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "Start Queue Manager",
+      "type": "shell",
+      "command": "cd server && call venv\\Scripts\\activate && python queue_manager.py",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "Start PLC To AMR",
+      "type": "shell",
+      "command": "cd server && call venv\\Scripts\\activate && python plc_to_amr.py",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "Start Frontend",
+      "type": "shell",
+      "command": "cd frontend && npm start",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "Start All",
+      "dependsOn": [
+        "Start Server",
+        "Start Status Logic",
+        "Start Queue Manager",
+        "Start PLC To AMR",
+        "Start Frontend"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared",
+        "showReuseMessage": false
+      }
+    }
+  ]
+}
